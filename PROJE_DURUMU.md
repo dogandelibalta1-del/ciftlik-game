@@ -1,2 +1,2 @@
 # Çiftlik
-2026-12-08: 20x20 arazi, yerel kayıt, kamera, 50 altın dikim, 25 altın hasat, 30/60 saniye aşamalar. SVG prototipi yerine kullanıcı onaylı şeffaf elma ağacı WebP sprite sheet (768x256) entegre edildi. GitHub Pages tarayıcı testi bekliyor. Önceki SVG dosyaları korundu.
+2026-12-08: 20x20 arazi, yerel kayıt, kamera, 50 altın dikim, 25 altın hasat, 30/60 saniye aşamalar. WebP elma sprite sheet canlı ekranda kullanıcı tarafından doğrulandı. Yeni çimen WebP 512x512, izometrik tekrar eden zemin, ızgara yalnızca dikim modunda. Yeni zemin canlı testi bekliyor.
