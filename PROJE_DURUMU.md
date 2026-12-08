@@ -1,0 +1,2 @@
+# Çiftlik SVG V1
+2026-12-08: Kullanıcı SVG varlıkları onayladı. 20x20 arazi, 3 SVG elma aşaması, yerel kayıt, kamera ve hasat. Geçici fiyat 50/25, 30/60 saniye. Orijinal PNG kullanılmıyor. Canlı yayın ve tarayıcı testi doğrulanmadı.
