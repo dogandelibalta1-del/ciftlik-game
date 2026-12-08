@@ -1,2 +1,2 @@
-# Çiftlik SVG V1
-2026-12-08: Kullanıcı SVG varlıkları onayladı. 20x20 arazi, 3 SVG elma aşaması, yerel kayıt, kamera ve hasat. Geçici fiyat 50/25, 30/60 saniye. Orijinal PNG kullanılmıyor. Canlı yayın ve tarayıcı testi doğrulanmadı.
+# Çiftlik
+2026-12-08: 20x20 arazi, yerel kayıt, kamera, 50 altın dikim, 25 altın hasat, 30/60 saniye aşamalar. SVG prototipi yerine kullanıcı onaylı şeffaf elma ağacı WebP sprite sheet (768x256) entegre edildi. GitHub Pages tarayıcı testi bekliyor. Önceki SVG dosyaları korundu.
