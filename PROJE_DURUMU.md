@@ -1,5 +1,0 @@
-# Çiftlik
-2026-12-08: 20x20 arazi, yerel kayıt, kamera, 50 altın dikim, 25 altın hasat, 30/60 saniye aşamalar. WebP elma sprite sheet canlı ekranda kullanıcı tarafından doğrulandı. Yeni çimen WebP 512x512, izometrik tekrar eden zemin, ızgara yalnızca dikim modunda. Yeni zemin canlı testi bekliyor.
-2026-12-08: Taşı modu (sürükle veya seç ve boş kareye dokun), dolu kare engeli, büyüme süresi korunur, ağaç üstü canlı hasat sayacı. Tarayıcı testi bekliyor.
-Sürülmüş toprak WebP, 1x1, ücretsiz test sürümü, tıklama ve sürükleme, yerel kayıt, ağaçlarla çakışma engeli. Tohum ekimi sonraki aşama. Canlı test bekliyor.
-Yeni toprak geometrisi kullanıcı ekran görüntüsüyle onaylandı. Buğday dört aşama WebP 1024x256, 10 altın ekim, 120 saniye, 25 altın hasat, toprak kalır. Tıklama/sürükleme ekim, tıklama hasat. Canlı görsel hizalama testi bekliyor.

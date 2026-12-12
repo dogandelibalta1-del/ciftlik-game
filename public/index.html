@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#638d32" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Yonca Vadisi</title>
+    <link rel="icon" href="/icon192.png" />
+    <link rel="apple-touch-icon" href="/icon192.png" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="stylesheet" href="/farm.css" />
+  </head>
+  <body>
+    <canvas id="field" aria-label="Çiftlik arazisi"></canvas>
+    <header id="top"></header>
+    <section id="side"></section>
+    <div id="camera">
+      <button data-do="plus" aria-label="Yakınlaştır">+</button
+      ><button id="center" data-do="center" aria-label="Çiftliğe dön"></button
+      ><button data-do="minus" aria-label="Uzaklaştır">−</button>
+    </div>
+    <div id="coach"></div>
+    <div id="action"></div>
+    <nav id="dock" aria-label="Araçlar"></nav>
+    <div id="hint" hidden></div>
+    <div id="shade" hidden></div>
+    <section id="panel" aria-label="Pencere" role="dialog" hidden>
+      <div id="head"></div>
+      <div id="body"></div>
+    </section>
+    <output id="toast" aria-live="polite" hidden></output>
+    <div id="connection" hidden></div>
+    <div id="splash">
+      <img src="/icon192.png" alt="" /><b>Yonca Vadisi</b><span>Çiftliğin hazırlanıyor…</span>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

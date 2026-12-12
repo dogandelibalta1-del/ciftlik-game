@@ -1,0 +1,35 @@
+{
+  "name": "yonca-vadisi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "start": "npm run build && node scripts/local.mjs",
+    "test": "node --test tests/*.test.ts",
+    "e2e": "node tests/browser.mjs",
+    "worker": "wrangler dev",
+    "deploy": "npm run check && npm run build && wrangler deploy",
+    "dev": "node scripts/local.mjs",
+    "build:site": "SITE_BUILD=1 npm run build",
+    "test:worker": "npm run build:site && node --test tests/worker.mjs",
+    "test:load": "npm run build:site && node tests/load.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "miniflare": "5.20261208.1",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.173.1"
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^5.3.1"
+  }
+}
