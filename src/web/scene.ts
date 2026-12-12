@@ -12,7 +12,7 @@ function meadow() {
     rand = rng(354)
   g.fillStyle = '#91c844'
   g.fillRect(0, 0, 1536, 1024)
-  for (let k = 0; k < 1800; k++) {
+  for (let k = 0; k < 1300; k++) {
     const x = rand() * 1536,
       y = rand() * 1024,
       r = 12 + rand() * 100
@@ -22,7 +22,7 @@ function meadow() {
     grad.addColorStop(1, '#91c84400')
     oval(g, x, y, r, r, grad)
   }
-  for (let k = 0; k < 44000; k++) {
+  for (let k = 0; k < 27000; k++) {
     const x = rand() * 1536,
       y = rand() * 1024
     oval(g, x, y, rand() * 4, 0.4 + rand(), rand() < 0.55 ? '#4d8e2621' : '#ecf97630')

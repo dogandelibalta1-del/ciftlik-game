@@ -38,6 +38,9 @@ import { audio, sound, animalCall } from './sound.ts'
 import { management } from './management.ts'
 declare const __SITES__: boolean
 const el = (s: string) => document.getElementById(s)!
+// Start the authenticated read and atlas downloads before creating the grass texture.
+const opening = api('state')
+for (const name of ['village', 'ui', 'life', 'garden', 'crop', 'grove', 'produce', 'orchard']) sheet(name)
 const field = el('field') as HTMLCanvasElement,
   scene = new Scene(field)
 const escape = (s: unknown) =>
@@ -186,7 +189,7 @@ function local() {
   refresh(f, now())
   localStorage.setItem(localKey, JSON.stringify(f))
 }
-async function sync(force = false) {
+async function sync(force = false, initial?: Promise<any>) {
   if (busy) return
   try {
     if (guest && !force) {
@@ -195,8 +198,8 @@ async function sync(force = false) {
       el('connection').hidden = true
       return
     }
-    const s = await api('state')
-    if (busy) return
+    const s = await (initial ?? api('state'))
+    if (busy || (!guest && s.user.id === user.id && s.rev < rev)) return
     if (user.id && user.id !== s.user.id) {
       visit = null
       close()
@@ -1544,12 +1547,7 @@ field.oncontextmenu = (e) => {
   e.preventDefault()
   tool()
 }
-Promise.allSettled(
-  ['village', 'ui', 'life', 'garden', 'crop', 'grove', 'produce', 'orchard'].map((k) =>
-    sheet(k).decode(),
-  ),
-).then(async () => {
-  await sync()
+void sync(false, opening).then(() => {
   if (location.hash && /^#(verify|reset)=[a-f0-9]{64}$/.test(location.hash) && !__SITES__) {
     const [k, code] = location.hash.slice(1).split('=')
     login(k, code)

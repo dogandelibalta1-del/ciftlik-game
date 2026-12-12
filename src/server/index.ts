@@ -65,17 +65,21 @@ async function handle(req: Request, env: Env) {
   const auth = await account(db, env, req, action, p, hosted)
   if (auth.response) return json(auth.response, 200, auth.cookie)
   const u = auth.user!
-  await db.limit('player:' + u.id, 160)
-  if (action === 'directory') return json(await directory(db, u, p))
+  if (action === 'directory') {
+    await db.limit('player:' + u.id, 160)
+    return json(await directory(db, u, p))
+  }
   const owner =
     hosted &&
     !!env.FARM_OWNER_EMAIL &&
     req.headers.get('oai-authenticated-user-email')?.toLowerCase() === env.FARM_OWNER_EMAIL.toLowerCase()
   const manager = owner || u.id === env.ADMIN_ID,
     dev = owner || u.id === env.DEVELOPER_ID
-  const rules = await db.rules()
-  if (action === 'admin') return json(await admin(db, u, p, rules, manager, dev))
-  const record = await db.farm(u.id)
+  if (action === 'admin') {
+    await db.limit('player:' + u.id, 160)
+    return json(await admin(db, u, p, await db.rules(), manager, dev))
+  }
+  const [rules, record] = await Promise.all([db.rules(), db.farm(u.id), db.limit('player:' + u.id, 160)])
   refresh(record.f, db.t, rules)
   const state = () => ({ user: safe(u), rev: record.rev, farm: record.f })
   if (action === 'state')

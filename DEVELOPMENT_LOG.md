@@ -60,3 +60,12 @@ Bunlar canlı trafik ölçümü değildir. Ağ, gerçek D1 yazma gecikmesi ve u�
 ### Kalan doğrulamalar
 
 Tarayıcı kontrolleri son atölye, yarışma, grup taşıma ve atlas eklemelerinden önce yapıldı. Son değişiklikler kod ve sunucu testleriyle denetlendi. Playwright senaryosu yazıldı, burada çalıştırılmadı. Gerçek posta teslimi, gerçek cihazlar, fiziksel internet kesintisi, uzun süreli ekonomi ve birden fazla canlı kullanıcı henüz doğrulanmadı. Öncelikler ve kabul ölçütleri [açık işler](TODO.md) dosyasında.
+
+## 12 Aralık 2026 · İlk yükleme iyileştirmesi
+
+İlk özel yayın etkinleşti. Canlı DB bağlantısında beklenen 10 tablo ve ilk çiftlik kaydı görüldü. Otomatik yayın görseli yükleme ekranında kalmıştı. İlk durum istekleri kısa sürede iptal edilmiş görünüyordu. Bu yüzden açılışta sıralı beklemeler kaldırıldı.
+
+- `public/index.html` ana betik ve üç temel atlasın indirilmesini öne alır. `src/web/main.ts` ilk kayıt okumasını resimlerin çözülmesini beklemeden başlatır. Gecikmiş eski bir yanıt yeni revizyonun üzerine yazılmaz.
+- `src/web/scene.ts` önbelleğe alacağı çim dokusunu daha az işlemle hazırlar. `src/server/index.ts` kimlik kontrolünden sonraki bağımsız veritabanı işlerini birlikte başlatır. Yetki, hız sınırı ve yazma kuralları korunur. Şema değişmedi.
+- Tür kontrolü, 18 uygulama testi ve bir paketlenmiş Worker testi tekrar geçti. Aynı yerel yük denemesinde 100, 1.000 ve 2.000 çiftliğin hepsi kayıt doğrulamasından geçti. Açılış p95 değerleri sırasıyla 77, 483 ve 1.113 ms, ilk sürme p95 değerleri 65, 670 ve 1.138 ms oldu. Bu ölçüm gerçek cihazda ilk çizim süresini içermez.
+
